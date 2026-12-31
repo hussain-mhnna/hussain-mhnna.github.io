@@ -170,13 +170,30 @@ footer a:hover{color:var(--ink)}
   .tile .cap span{display:none}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* HM mark: H comes from the left, M from the right, they meet as one stem, then the cut opens. */
+.hm{display:block;width:44px;--g:31.8px;color:var(--ink);padding:5px 0}
+.hm svg,.sign svg{display:block;width:100%;height:auto;overflow:visible}
+.hm-h,.hm-m{fill:currentColor;transition:transform .35s cubic-bezier(.2,.7,.1,1)}
+.hm-cut{fill:none;stroke:var(--rim,#F0A45B);stroke-width:20;stroke-dasharray:1 2;stroke-dashoffset:1.02;opacity:0}
+@media (hover:hover){.hm:hover .hm-h{transform:translateX(var(--g))}.hm:hover .hm-m{transform:translateX(calc(var(--g) * -1))}}
+.hm:focus-visible{outline:2px solid var(--rim,#F0A45B);outline-offset:4px;border-radius:4px}
+.hm-h{animation:hmH 1.5s var(--hd,.2s) linear backwards}
+.hm-m{animation:hmM 1.5s var(--hd,.2s) linear backwards}
+.hm-cut{animation:hmCut 1.5s var(--hd,.2s) linear}
+@keyframes hmH{0%{transform:translateX(-260px);opacity:0;animation-timing-function:cubic-bezier(.16,1,.3,1)}40%,60%{transform:translateX(var(--g));opacity:1;animation-timing-function:cubic-bezier(.16,1,.3,1)}100%{transform:none}}
+@keyframes hmM{0%{transform:translateX(260px);opacity:0;animation-timing-function:cubic-bezier(.16,1,.3,1)}40%,60%{transform:translateX(calc(var(--g) * -1));opacity:1;animation-timing-function:cubic-bezier(.16,1,.3,1)}100%{transform:none}}
+@keyframes hmCut{0%,38%{opacity:1;stroke-dashoffset:1.02;animation-timing-function:cubic-bezier(.6,0,.8,.4)}58%{opacity:1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.2,.6,.4,1)}80%,100%{opacity:1;stroke-dashoffset:-1.02}}
+@media (prefers-reduced-motion:reduce){.hm *,.sign *{animation:none!important;transition:none!important}}
+.top .home{display:flex;align-items:center;gap:18px}
+.hm{width:40px}
 </style>
 <style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
 <div class="wrap">
   <nav class="top">
-    <a class="back" href="/ar/#work" aria-label="العودة إلى الرئيسية" title="العودة إلى الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+    <div class="home"><a class="back" href="/ar/#work" aria-label="العودة إلى الرئيسية" title="العودة إلى الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><a class="hm" href="/ar/" aria-label="Hussain Mhnna"><svg viewBox="0 0 819.6 640" aria-hidden="true"><path class="hm-h" d="M0 0L112 0L112 264L244 264L244 0L461.6 640L244 640L244 376L112 376L112 640L0 640Z"/><path class="hm-m" d="M305.26 0L461.6 0L584.6 361.76L707.6 0L819.6 0L819.6 640L707.6 640L707.6 278.24L584.6 640L461.6 278.24L461.6 459.82Z"/><path class="hm-cut" pathLength="1" d="M257.6 -50L479 600"/></svg></a></div>
     <div class="lang" role="group" aria-label="Language"><a class="en" href="/design/" hreflang="en">EN</a><a class="ar" href="/ar/design/" hreflang="ar" lang="ar" aria-current="page">عربي</a></div>
   </nav>
 
@@ -324,7 +341,7 @@ footer a:hover{color:var(--ink)}
   </div>
 
   <footer>
-    <a href="/ar/">© 2026 Hussain Mhnna</a>
+    <a href="/ar/">© 2027 Hussain Mhnna</a>
     <span>كلّ التصاميم متاحة على Redbubble.</span>
   </footer>
 </div>
