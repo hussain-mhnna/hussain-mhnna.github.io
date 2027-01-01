@@ -141,6 +141,8 @@ html[lang="ar"] .hcard p{letter-spacing:0;line-height:1.7}
 /* closed, the card is a white square around the mark, in the middle of the screen */
 .hcard{--sq:calc(var(--z) + var(--hp) * 2);--c:inset(0 0 0 calc(100% - var(--sq)) round calc(var(--sq) * .235));--x:calc((var(--sq) - 100%) / 2)}
 html[dir="rtl"] .hcard{--c:inset(0 calc(100% - var(--sq)) 0 0 round calc(var(--sq) * .235));--x:calc((100% - var(--sq)) / 2)}
+/* the first screen belongs to the portrait alone: the card is there only once the page has moved */
+.js:not(.mv) .hcard{opacity:0;scale:.9;pointer-events:none}.mvt .hcard{transition:opacity .4s linear,scale .6s var(--out)}
 .js .hcard.wait{clip-path:var(--c);transform:translate3d(var(--x),0,0)}
 .js .hcard.wait .tx,.js .hcard.wait .tl > li > *{opacity:0}
 .hcard.unfold{animation:unfold .95s cubic-bezier(.7,0,.12,1) backwards}
@@ -429,6 +431,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       try{ history.replaceState(null,'',location.pathname); }catch(e){} root.style.scrollBehavior='auto'; scrollTo(0,0); requestAnimationFrame(function(){ root.style.scrollBehavior=''; });
     }
   }catch(e){}
+
+  /* the card under the first screen shows with the first scroll, and leaves again at the very top */
+  function moved(){ return (window.pageYOffset||0)>24; }
+  (function(){ var k=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type; root.classList.toggle('mv',back||k==='back_forward'||moved());
+    addEventListener('scroll',function(){ var m=moved(); if(m!==root.classList.contains('mv')){ root.classList.toggle('mvt',!reduce); root.classList.toggle('mv',m); } },{passive:true}); })();
 
   /* the wall and the reel covers wait for the first scroll */
   (function(){ var z=[].slice.call(document.querySelectorAll('img[data-src]')), d=document.getElementById('designs'), io;
