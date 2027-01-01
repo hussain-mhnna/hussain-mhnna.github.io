@@ -5,5 +5,8 @@ Allow: /
 User-agent: Googlebot-Image
 Disallow: /portrait-cut-v3.
 Disallow: /portrait-blur-v3.
+Disallow: /portrait-cut-v4.
+Disallow: /portrait-rim.
+Disallow: /film/
 
 Sitemap: https://hussain-mhnna.github.io/sitemap.xml
