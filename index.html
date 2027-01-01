@@ -75,8 +75,9 @@ img{max-width:100%}
 @keyframes vtIn{from{opacity:0;transform:translateY(14px) scale(.995)}}
 
 /* ——— the opening: one screen, two moves.
-   1. the lamp: only his edge is lit, then the light comes up on him.
-   2. the two halves of the HM mark slide along the line of the cut and lock behind him, and everything else comes up with them. ——— */
+   1. only his edge is lit.
+   2. the lamp: one light, one clock. It comes up on him, on the two halves of the HM mark as they slide along the line of the cut and lock behind him, and on everything else. ——— */
+.stage{--lamp:1.7s cubic-bezier(.4,0,.35,1)}
 .stage{position:relative;--VH:max(100svh,520px);height:var(--VH);overflow:hidden;background:var(--bg);isolation:isolate}
 .mark{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
 .name{position:absolute;z-index:1;left:50%;top:calc(var(--VH) * .075);width:min(74vw,calc(var(--VH) * 1.1));aspect-ratio:2600/1191;translate:-50% 0;overflow:visible;direction:ltr;--s:2.42;--my:0;color:var(--ink);pointer-events:none}
@@ -84,9 +85,9 @@ img{max-width:100%}
 .name .h{transform:translate(calc((1300 - 409.8 * var(--s)) * 1px),calc(var(--my) * 1px)) scale(var(--s))}
 .name .m{transform:translate(calc((1300 - 125.7 * var(--s)) * 1px),calc(var(--my) * 1px)) scale(var(--s))}
 .js .play:not(.say) .name{opacity:0}
-.play.say .name path{animation:lock 1.5s cubic-bezier(.22,.75,.2,1) backwards}
+.play.say .name path{animation:lock 1.7s cubic-bezier(.35,0,.15,1) backwards,fade var(--lamp) backwards}
 .name .h{--dx:-54px;--dy:-160px}.name .m{--dx:54px;--dy:160px}
-@keyframes lock{from{transform:translate(var(--dx),var(--dy));opacity:0;animation-timing-function:cubic-bezier(.22,.75,.2,1)}to{opacity:1}}
+@keyframes lock{from{transform:translate(var(--dx),var(--dy))}}
 
 /* the portrait: same box in the photo and in every slice */
 .portrait{position:absolute;z-index:2;bottom:-8%;left:0;right:0;margin-inline:auto;height:106%;aspect-ratio:800/1334}
@@ -94,13 +95,13 @@ img{max-width:100%}
 .portrait img{display:block;width:100%;height:100%;-webkit-user-drag:none;user-select:none}
 /* the photo ends exactly on the edge of the H, so the letter stays sharp; before the H is there it keeps its own soft edge */
 @media (min-aspect-ratio:1/1){.me img{clip-path:inset(0 0 0 max(0px,calc(var(--VH) * .31786 - min(74vw,var(--VH) * 1.1) * .27718 - .4px)))}}
-.js .play:not(.say) .me img{clip-path:inset(0)}.play.say .me img{transition:clip-path .6s .35s}
+.js .play:not(.say) .me img{clip-path:inset(0)}.play.say .me img{transition:clip-path 1.2s .3s}
 .js .play:not(.him) .me{opacity:.001}
 .play .me{will-change:opacity}
 .rim{position:absolute;inset:0;opacity:0;pointer-events:none}.play .rim{will-change:opacity}
 .js .play:not(.him) .me .rim{opacity:1}
 .play.him .me{animation:fade .75s cubic-bezier(.35,0,.4,1) both}
-.play.him .me .rim{animation:rimOff 1.35s 1s cubic-bezier(.4,0,.35,1) both}
+.play.him:not(.lit) .me .rim{opacity:1}.play.lit .me .rim{animation:rimOff var(--lamp) both}
 @keyframes rimOff{from{opacity:1}to{opacity:0}}
 .art{position:absolute;left:.36%;top:-5.57%;width:98.75%;aspect-ratio:1080/1920;clip-path:polygon(0 0,100% 0,100% 100%,33% 100%,0 49.6%)}
 .art canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -170,7 +171,7 @@ html[lang="ar"] .copy p.d{line-height:1.7;min-height:1.7em;width:max-content;max
 .copy .role{margin:0 0 clamp(10px,1.2vw,18px);font-size:clamp(15px,1.2vw,18px);font-weight:500;color:var(--rim);letter-spacing:-.01em}
 /* the words and the buttons come up once, together with the mark */
 .js .play:not(.say) :is(.copy,.side-c,.hm,.lang-float){opacity:0;pointer-events:none}
-.play.say :is(.copy,.side-c,.hm,.lang-float){animation:fade .9s .2s cubic-bezier(.35,0,.4,1) backwards}
+.play.say :is(.copy,.side-c,.hm,.lang-float){animation:fade 1.4s .3s cubic-bezier(.4,0,.35,1) backwards}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .side-c{position:absolute;z-index:4;inset-inline-end:var(--pad);bottom:calc(var(--VH) - 100svh + clamp(36px,9svh,92px));text-align:end;list-style:none;margin:0;padding:0;font-size:clamp(16px,1.35vw,21px);line-height:1.5;color:var(--s);font-weight:500}
 .side-c b{color:var(--t);font-weight:500}
@@ -436,8 +437,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     bands.forEach(function(x){ x.classList.remove('sel','prev'); }); stage.classList.remove('shut','open','one'); if(was>=0) stage.querySelector('.b'+(was+1)).classList.add('prev');
     b.classList.add('sel'); void stage.offsetWidth; if(!reduce) live(true); stage.classList.add('one','open');
     words.forEach(function(w,k){ lit(k,k===i); }); tell(words[i].getAttribute('data-t')); later(function(){ bands.forEach(function(x){ x.classList.remove('prev'); }); },680); }
-  function say(){ if(stage.classList.contains('say')) return; stage.classList.add('say'); later(arm,1100); }
-  function him(){ stage.classList.add('him'); setTimeout(say,1950); }
+  function say(){ if(stage.classList.contains('say')) return; stage.classList.add('say'); later(arm,1900); }
+  function him(){ stage.classList.add('him'); setTimeout(function(){ stage.classList.add('lit'); say(); },1000); }
   /* the three slices wait behind the words: their pictures load once the opening is over */
   var armed=[];
   function arm(){ if(!armed) return; var a=armed; armed=null; a.forEach(function(f){ f(); });
@@ -457,7 +458,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   addEventListener('pointerdown',function(e){ if(pin>=0&&!e.target.closest('.wd')){ quiet(); shut(); } });
   addEventListener('keydown',function(e){ if(e.key==='Escape'&&cur>=0){ quiet(); shut(); } });
   /* the small mark goes back to the top, and at the top it plays the opening again */
-  document.querySelector('.hm').addEventListener('click',function(e){ if(reduce||scrollY>8) return; e.preventDefault(); quiet(); live(false); cur=pin=-1; words.forEach(function(_,i){ lit(i,false); }); line.textContent=plain; stage.classList.remove('play','still','him','say','open','shut','one'); void stage.offsetWidth; stage.classList.add('play'); void stage.offsetWidth; him(); });
+  document.querySelector('.hm').addEventListener('click',function(e){ if(reduce||scrollY>8) return; e.preventDefault(); quiet(); live(false); cur=pin=-1; words.forEach(function(_,i){ lit(i,false); }); line.textContent=plain; stage.classList.remove('play','still','him','lit','say','open','shut','one'); void stage.offsetWidth; stage.classList.add('play'); void stage.offsetWidth; him(); });
 
   /* ——— the portrait written in code ——— */
   (function(){
