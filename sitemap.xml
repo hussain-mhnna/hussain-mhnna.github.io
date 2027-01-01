@@ -1,45 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://hussain-mhnna.github.io/</loc>
     <lastmod>2027-01-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hussain-mhnna.github.io/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hussain-mhnna.github.io/ar/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hussain-mhnna.github.io/"/>
+    <image:image><image:loc>https://hussain-mhnna.github.io/hussain-mhnna.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://hussain-mhnna.github.io/ar/</loc>
     <lastmod>2027-01-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hussain-mhnna.github.io/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hussain-mhnna.github.io/ar/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hussain-mhnna.github.io/"/>
+    <image:image><image:loc>https://hussain-mhnna.github.io/hussain-mhnna.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://hussain-mhnna.github.io/hamidya/</loc>
     <lastmod>2027-01-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hussain-mhnna.github.io/hamidya/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hussain-mhnna.github.io/ar/hamidya/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hussain-mhnna.github.io/hamidya/"/>
   </url>
   <url>
     <loc>https://hussain-mhnna.github.io/ar/hamidya/</loc>
     <lastmod>2027-01-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hussain-mhnna.github.io/hamidya/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hussain-mhnna.github.io/ar/hamidya/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hussain-mhnna.github.io/hamidya/"/>
   </url>
   <url>
     <loc>https://hussain-mhnna.github.io/design/</loc>
     <lastmod>2027-01-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hussain-mhnna.github.io/design/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hussain-mhnna.github.io/ar/design/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hussain-mhnna.github.io/design/"/>
   </url>
   <url>
     <loc>https://hussain-mhnna.github.io/ar/design/</loc>
     <lastmod>2027-01-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://hussain-mhnna.github.io/design/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://hussain-mhnna.github.io/ar/design/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://hussain-mhnna.github.io/design/"/>
   </url>
 </urlset>

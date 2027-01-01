@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
 
+# the cut-out layers only make sense on the page; the photo for search is /hussain-mhnna.jpg
+User-agent: Googlebot-Image
+Disallow: /portrait-cut-v3.
+Disallow: /portrait-blur-v3.
+
 Sitemap: https://hussain-mhnna.github.io/sitemap.xml
